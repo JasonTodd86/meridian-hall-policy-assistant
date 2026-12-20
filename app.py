@@ -52,6 +52,7 @@ if q:
 
     with st.chat_message("assistant"):
         try:
+          with st.spinner("Checking the policies..."):
             resp = client.models.generate_content(
                 model=MODEL,
                 contents=contents,
@@ -62,6 +63,8 @@ if q:
             )
             answer = resp.text
         except Exception as e:  # free tier rate limits, outages
+            import sys
+            print(f"Gemini call failed: {e!r}", file=sys.stderr)  # shows in Streamlit's logs
             answer = f"Sorry, the assistant is unavailable right now ({type(e).__name__}). Try again in a minute."
         st.markdown(answer)
 
