@@ -1,0 +1,38 @@
+{
+  "_note": "The assistant loads only policies marked current. To update a policy, add the new file, mark it current, and mark the old one superseded. No code changes or rebuild needed.",
+  "policies": [
+    {
+      "file": "01_Expense_and_Travel_Policy_v4.0.md",
+      "title": "Expense and Travel Policy",
+      "version": "4.0",
+      "effective": "2026-03-01",
+      "owner": "Finance Operations",
+      "status": "current"
+    },
+    {
+      "file": "02_Expense_and_Travel_Policy_v3.0.md",
+      "title": "Expense and Travel Policy",
+      "version": "3.0",
+      "effective": "2024-01-01",
+      "owner": "Finance Operations",
+      "status": "superseded",
+      "superseded_by": "4.0"
+    },
+    {
+      "file": "03_Records_and_Communications_Policy_v2.1.md",
+      "title": "Records and Communications Policy",
+      "version": "2.1",
+      "effective": "2025-01-15",
+      "owner": "Compliance",
+      "status": "current"
+    },
+    {
+      "file": "04_AI_Use_Policy_v1.2.md",
+      "title": "AI Use Policy",
+      "version": "1.2",
+      "effective": "2025-09-01",
+      "owner": "Technology Services",
+      "status": "current"
+    }
+  ]
+}

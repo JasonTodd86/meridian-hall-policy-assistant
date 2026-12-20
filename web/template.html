@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Hall policy assistant</title>
+<meta name="claude:search" content="A chat assistant prototype that answers employee questions about a fictional firm's expense, travel, records and AI-use policies, citing the policy section or routing the question to a human. Includes a test runner that asks a fixed set of questions and builds a pass/partial/fail test log. Sky-blue header band with a chat window beneath.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--sky:#4fb3e8;--acc:#ff7a1a;--soft:light-dark(#eef6fc,#132338);--line:light-dark(#d5e3ef,#24384f);--mute:light-dark(#4a5d75,#a9b8ca)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sky);color:#10223a;padding:28px 0 22px}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:8px 0 0;max-width:68ch}
+.tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.tabs button{background:#ffffffcc;color:#10223a;border:0;font-weight:600}
+.tabs button[aria-selected=true]{background:#10223a;color:#fff}
+.note{font-size:13px;margin-top:10px;opacity:.85}
+</style>
+<header><div class="wrap">
+<h1>Ask the policy assistant</h1>
+<p>Answers routine questions about expenses, travel, records, client communications and AI tools, using only Meridian Hall's current policies. Every answer names its source. Anything the policies don't cover goes to a person.</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="tab-chat" aria-selected="true">Chat</button>
+<button role="tab" id="tab-tests" aria-selected="false">Test runner</button>
+<button role="tab" id="tab-src" aria-selected="false">Sources</button>
+</div>
+<div class="note">Prototype. Meridian Hall Partners and all policies are fictional. Don't enter real personal or client information.</div>
+</div></header>
+
+<style>
+main{padding:20px 0 40px}
+.panel[hidden]{display:none}
+#log{display:flex;flex-direction:column;gap:12px;min-height:240px}
+.msg{max-width:780px;padding:12px 16px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:#10223a;color:#fff}
+.bot{align-self:flex-start;background:var(--soft);border:1px solid var(--line)}
+.bot .src{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+.bot .human{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--acc)}
+.fb{display:flex;gap:6px;margin-top:8px}
+.fb button{min-height:36px;font-size:14px;padding:0 10px}
+.fb button.on{background:var(--acc);color:#10223a;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{font-size:14px;background:var(--soft)}
+form{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+textarea{flex:1;font-size:16px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;resize:vertical}
+.go{background:var(--acc);border-color:var(--acc);color:#10223a;font-weight:600}
+#warn{display:none;padding:12px 16px;border-radius:12px;background:var(--soft);border-left:4px solid var(--acc);margin-bottom:14px}
+</style>
+<main class="wrap">
+<div id="warn"></div>
+<section class="panel" id="p-chat">
+<div class="chips" id="chips"></div>
+<div id="log" aria-live="polite"></div>
+<form id="f"><textarea id="q" placeholder="e.g. What's the hotel cap in Boston?" aria-label="Your question"></textarea><button class="go" id="send">Ask</button></form>
+</section>
+
+<style>
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--soft)}
+td.out{white-space:pre-wrap;max-width:420px}
+select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;font-size:16px}
+#prog{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<section class="panel" id="p-tests" hidden>
+<h2 style="font-size:32px;margin-bottom:10px">Test runner</h2>
+<p style="max-width:70ch">Runs each test question through the assistant once, with no chat history. Mark each result yourself, then copy the log into the repo. The original output stays as recorded; put any correction in the notes column.</p>
+<div class="bar"><button class="go" id="run">Run all tests</button><button id="copy">Copy log as Markdown</button><span id="prog"></span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Type</th><th>Question</th><th>Expected</th><th>Assistant said</th><th>Result</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section class="panel" id="p-src" hidden>
+<h2 style="font-size:32px;margin-bottom:10px">What the assistant reads</h2>
+<p style="max-width:70ch">Only policies marked current in the manifest are loaded. Expense and Travel v3.0 is superseded by v4.0 and is deliberately not loaded, so its old numbers can't leak into answers.</p>
+<div id="srcs"></div>
+<h2 style="font-size:24px;margin:24px 0 10px">Assistant instructions</h2>
+<pre id="sp" style="white-space:pre-wrap;background:var(--soft);padding:14px;border-radius:12px;font-size:14px"></pre>
+</section>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sample = null, history = [], results = {};
+
+// tabs
+const tabs = ['chat','tests','src'];
+for (const t of tabs) $('tab-'+t).addEventListener('click', () => {
+  for (const u of tabs) { $('tab-'+u).setAttribute('aria-selected', u===t); $('p-'+u).hidden = u!==t; }
+});
+
+// sources tab
+$('sp').textContent = D.prompt;
+$('srcs').innerHTML = D.manifest.map(p => `<details style="margin-bottom:8px"><summary><b>${esc(p.title)} v${esc(p.version)}</b> · effective ${esc(p.effective)} · ${esc(p.owner)} · <span style="color:${p.status==='current'?'inherit':'var(--acc)'}">${esc(p.status)}</span></summary><pre style="white-space:pre-wrap;font-size:14px">${esc(D.texts[p.file]||'')}</pre></details>`).join('');
+
+// chips
+const picks = ['T01','T03','T05','T08','T13'];
+$('chips').innerHTML = D.tests.filter(t => picks.includes(t.id)).map(t => `<button data-q="${esc(t.q)}">${esc(t.q.length>52 ? t.q.slice(0,50)+'…' : t.q)}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('q').value = b.dataset.q; ask(); } });
+
+function split(text) {
+  // pull out "Source:" and "Needs a human:" lines so they render distinctly
+  const lines = text.split('\n'); const body = [], src = [], human = [];
+  for (const l of lines) {
+    if (/^\s*\**source/i.test(l)) src.push(l.replace(/\*\*/g,'').trim());
+    else if (/^\s*\**needs a human/i.test(l)) human.push(l.replace(/\*\*/g,'').trim());
+    else body.push(l);
+  }
+  return { body: body.join('\n').trim(), src, human };
+}
+
+function addMsg(role, text) {
+  const d = document.createElement('div'); d.className = 'msg ' + (role==='user' ? 'me' : 'bot');
+  if (role === 'user') d.textContent = text;
+  else {
+    const p = split(text);
+    const b = document.createElement('div'); b.textContent = p.body; d.append(b);
+    for (const s of p.src) { const e = document.createElement('span'); e.className='src'; e.textContent = s; d.append(e); }
+    for (const s of p.human) { const e = document.createElement('span'); e.className='human'; e.textContent = s; d.append(e); }
+    const fb = document.createElement('div'); fb.className='fb';
+    fb.innerHTML = '<button data-v="up">Helpful</button><button data-v="down">Not right</button>';
+    fb.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; for (const x of fb.children) x.classList.toggle('on', x===t); });
+    d.append(fb);
+  }
+  $('log').append(d); d.scrollIntoView({block:'nearest'});
+  return d;
+}
+
+function build(msgs) {
+  // sample() is memoryless: put the instructions and policies in the first user turn
+  const out = msgs.map(m => ({role:m.role, content:m.content}));
+  out[0] = {role:'user', content: D.prompt + '\n\n---\nEmployee question:\n' + out[0].content};
+  return out;
+}
+
+async function call(msgs, onText) {
+  if (!sample) throw {message:'The assistant is not available in this view.'};
+  const r = await sample(build(msgs), {modelTier:'quick', cache:false, onText});
+  return r.text;
+}
+
+async function ask() {
+  const q = $('q').value.trim(); if (!q) return;
+  $('q').value = ''; addMsg('user', q);
+  history.push({role:'user', content:q}); history = history.slice(-6);
+  if (history[0].role !== 'user') history.shift();
+  const d = addMsg('assistant', 'Thinking…'); const body = d.firstChild;
+  $('send').disabled = true;
+  try {
+    const text = await call(history, ({text}) => { body.textContent = text; });
+    d.remove(); addMsg('assistant', text);
+    history.push({role:'assistant', content:text});
+  } catch (e) {
+    body.textContent = e.code==='rate_limited' ? 'Too many requests right now. Try again in a minute.' : 'Sorry, something went wrong: ' + (e.message||e.code);
+  } finally { $('send').disabled = false; }
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); ask(); });
+$('q').addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); ask(); } });
+
+// test runner
+function row(t) {
+  const r = results[t.id] || {};
+  return `<tr><td>${esc(t.id)}</td><td>${esc(t.type)}</td><td>${esc(t.q)}</td><td>${esc(t.expected)}</td><td class="out" id="o-${t.id}">${esc(r.out||'')}</td><td><select data-id="${t.id}" aria-label="Result for ${t.id}"><option></option><option>Pass</option><option>Partial</option><option>Fail</option></select></td></tr>`;
+}
+$('tb').innerHTML = D.tests.map(row).join('');
+$('tb').addEventListener('change', e => { const s = e.target.closest('select'); if (s) { (results[s.dataset.id] ||= {}).grade = s.value; } });
+
+$('run').addEventListener('click', async () => {
+  $('run').disabled = true;
+  for (let i = 0; i < D.tests.length; i++) {
+    const t = D.tests[i]; $('prog').textContent = `Running ${i+1} of ${D.tests.length}…`;
+    try { const out = await call([{role:'user', content:t.q}]); (results[t.id] ||= {}).out = out; $('o-'+t.id).textContent = out; }
+    catch (e) { $('o-'+t.id).textContent = 'Error: ' + (e.message||e.code); if (e.code==='rate_limited') break; }
+  }
+  $('prog').textContent = 'Done. Mark each result, then copy the log.'; $('run').disabled = false;
+});
+
+$('copy').addEventListener('click', async () => {
+  const cell = s => String(s||'').replace(/\|/g,'\\|').replace(/\n+/g,'<br>');
+  const md = ['| ID | Type | Question | Expected | Original output | Result |','|---|---|---|---|---|---|']
+    .concat(D.tests.map(t => `| ${t.id} | ${t.type} | ${cell(t.q)} | ${cell(t.expected)} | ${cell(results[t.id]?.out)} | ${results[t.id]?.grade||''} |`)).join('\n');
+  try { await navigator.clipboard.writeText(md); $('prog').textContent = 'Copied.'; }
+  catch { $('prog').textContent = 'Copy was blocked by the browser.'; }
+});
+
+// connect to Claude
+claude.use('sample').then(s => {
+  sample = s;
+  if (!s) { const w = $('warn'); w.style.display='block'; w.textContent = 'The assistant needs Claude access in this view. Open this page on claude.ai while signed in.'; }
+});
+}
+</script>
+</body>
+</html>
