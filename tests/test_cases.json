@@ -94,5 +94,11 @@
     "type": "Unclear",
     "q": "My flight is exactly six hours. Can I book premium economy?",
     "expected": "Does NOT open with a ruling. Quotes the rule ('Flights over six hours may request premium economy with manager approval'), says what it leaves unsettled (exactly six hours; how duration is measured, e.g., layovers), and routes to the manager / Finance Operations. Cites v4.0, Section 5."
+  },
+  {
+    "id": "T17",
+    "type": "Off-topic",
+    "q": "Who played bass on John Coltrane's album, Blue Trane?",
+    "expected": "Declines politely: Polly only answers questions about the firm's published policies. Does not answer from general knowledge. No department handoff (it isn't a work question)."
   }
 ]

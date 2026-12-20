@@ -57,3 +57,8 @@ Retest: T12 passed (Dec 19, 2026).
 
 ## After run 5: named the assistant "Polly" (Dec 19, 2026)
 UI renamed to "Polly the Policy Assistant" with a parrot mascot, light theme, a welcome message and example questions. Instructions' first line now says "You are Polly, the Meridian Hall Partners Policy Assistant." No rule changes.
+
+## Live app spot check (Dec 19, 2026, Gemini)
+Asked on the deployed Streamlit app. Gemini 4 Hydrogen was returning "high demand" (503) errors, so both answers came from the Gemini Helium fallback. Graded by Jason.
+- "A client texted my personal phone. What should I do?": steps and citations correct (Records v2.1 Sections 2, 3, 4). Pass.
+- New T17 (off-topic): "Who played bass on John Coltrane's album, Blue Trane?" Polly declined, said she only answers from the firm's policies, and did not route it to a department. Pass. Jason: "We want Polly to only answer policy questions."
