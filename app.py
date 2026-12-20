@@ -67,16 +67,26 @@ if not st.session_state.history:
         if col.button(ex, width="stretch", wrap=True):
             pending = ex
 
-for m in st.session_state.history:
+# Every message is drawn from the saved history, in one place, so nothing from an
+# earlier run is left on screen (faded) while Polly works on a new answer.
+for n, m in enumerate(st.session_state.history):
     with st.chat_message(m["role"], avatar=POLLY if m["role"] == "assistant" else None):
         st.markdown(m["text"])
+        if m["role"] == "assistant":
+            if m.get("model"):
+                st.caption(f"Answered by {m['model']}")
+            fb = st.feedback("thumbs", key=f"fb{n}")  # stretch item: simple feedback
+            if fb is not None:
+                st.caption("Thanks. Feedback recorded for the pilot review.")
 
 q = st.chat_input("Ask Polly about expenses, travel, records or AI tools") or pending
 if q:
+    # Save the question, then redraw so it appears in the history before Polly answers.
     st.session_state.history.append({"role": "user", "text": q})
-    with st.chat_message("user"):
-        st.markdown(q)
+    st.rerun()
 
+# If the last message is a question, answer it.
+if st.session_state.history and st.session_state.history[-1]["role"] == "user":
     # keep the last 6 turns so long chats don't drift
     recent = st.session_state.history[-6:]
     contents = [
@@ -85,8 +95,8 @@ if q:
         for m in recent
     ]
 
+    answer, used = None, None
     with st.chat_message("assistant", avatar=POLLY):
-        answer, used = None, None
         with st.spinner("Polly is checking the policies..."):
             for i, model in enumerate(MODELS):
                 try:
@@ -98,22 +108,13 @@ if q:
                             temperature=0,  # same question, same answer
                         ),
                     )
-                    answer = resp.text
-                    used = model
+                    answer, used = resp.text, model
                     break
                 except Exception as e:  # busy model, free tier quota, outages
                     print(f"Gemini call failed on {model}: {e!r}", file=sys.stderr)  # shows in Streamlit's logs
                     if i < len(MODELS) - 1:
                         time.sleep(2)
-        if answer is None:
-            answer = "Sorry, I'm unavailable right now. Google's free tier is busy or out of requests for today. Try again in a few minutes."
-        st.markdown(answer)
-        if used:
-            st.caption(f"Answered by {used}")
-
-        # stretch item: simple feedback
-        fb = st.feedback("thumbs", key=f"fb{len(st.session_state.history)}")
-        if fb is not None:
-            st.caption("Thanks. Feedback recorded for the pilot review.")
-
-    st.session_state.history.append({"role": "assistant", "text": answer})
+    if answer is None:
+        answer = "Sorry, I'm unavailable right now. Google's free tier is busy or out of requests for today. Try again in a few minutes."
+    st.session_state.history.append({"role": "assistant", "text": answer, "model": used})
+    st.rerun()
