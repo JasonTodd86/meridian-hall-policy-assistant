@@ -42,12 +42,14 @@ with right:
 
 
 @st.cache_resource
-def setup():
-    client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-    return client, build_prompt()
+def get_client():
+    return genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 
-client, system_prompt = setup()
+client = get_client()
+# Rebuilt on every run (not cached) so a new policy file or an instructions change
+# takes effect on the next question, with no restart.
+system_prompt = build_prompt()
 
 if "history" not in st.session_state:
     st.session_state.history = []

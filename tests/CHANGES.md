@@ -72,3 +72,9 @@ Retest: pending (rerun the full set; check every routed answer still names who t
 Problem (Jason): answers sometimes took a long time, which would be awkward on a recorded demo.
 Change (app, not instructions): thinking level set to Low ("These aren't super deep questions and there are only four policies. If we scale up, we'd need to adjust her thinking level."), and a 20-second limit before falling back from Gemini 4 Hydrogen to Gemini Helium.
 Retest: pending, together with the one-handoff change (rerun the full set).
+
+## Bug: app kept using old instructions (Dec 19, 2026)
+Found by Jason: after the one-handoff change, the live app still added "Needs a human" lines (six-hour flight, SSN question).
+Cause: app.py cached the built instructions (`@st.cache_resource`), so Streamlit kept serving the old copy after the instructions file changed. This would also have kept a new policy version from taking effect.
+Fix: cache only the Gemini connection; rebuild the instructions from `prompt/` and `policies/` on every run.
+Retest: rerun the six-hour flight (T16) and SSN (T12) questions, then the full set.
