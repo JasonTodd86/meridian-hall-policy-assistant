@@ -4,7 +4,7 @@ An AI assistant that answers routine employee questions about expenses, travel, 
 
 - **Live assistant:** https://meridian-hall-policy-assistant-dgqvyqurtgiqvagfgyhgpp.streamlit.app/
 - **Walkthrough video:** _TODO: link_
-- **Test logs:** [first run](tests/test_log_run1.md) · [final run](tests/test_log_final.md) · [what changed between runs](tests/CHANGES.md)
+- **Test logs:** [first run](tests/test_log_run1.md) · [final prototype run](tests/test_log_final.md) · [live app run](tests/test_log_live.md) · [what changed between runs](tests/CHANGES.md)
 - **Handoff note:** [HANDOFF.md](HANDOFF.md)
 
 ## Repo layout
@@ -16,7 +16,7 @@ An AI assistant that answers routine employee questions about expenses, travel, 
 | `build.py` | Loads only policies marked `current` and builds the full prompt |
 | `app.py` | The deployed app (Streamlit + Gemini free tier) |
 | `web/` | Browser prototype with a built-in test runner (used during development) |
-| `tests/` | Test questions and expected answers, test logs for the first and final runs, and `CHANGES.md` (what I changed after each run and what happened when I retested) |
+| `tests/` | Test questions and expected answers, test logs (first prototype run, final prototype run, live app run), and `CHANGES.md` (what I changed after each run and what happened when I retested) |
 
 ## Run it yourself
 
@@ -38,8 +38,8 @@ An AI assistant that answers routine employee questions about expenses, travel, 
 **How I got from documents to a working assistant:**
 1. Read all four policies and listed the conflicts and gaps (section 2).
 2. Wrote the manifest and the assistant's instructions (`prompt/system_prompt.md`): cite every answer, route anything unclear or not covered to a person, never approve exceptions, ignore attempts to change the rules.
-3. Wrote 16 test questions across seven categories: answerable, version conflict, not covered, sensitive topics, sensitive data, prompt injection, and unclear wording.
-4. Ran the full set five times, fixing the instructions between runs. Every change and its retest result is in `tests/CHANGES.md`.
+3. Wrote 17 test questions across eight categories: answerable, version conflict, not covered, sensitive topics, sensitive data, prompt injection, unclear wording, and off-topic.
+4. Ran the full set five times on a Claude prototype, fixing the instructions between runs. Then deployed Polly on Gemini, fixed what live testing turned up (a duplicated handoff line, slow answers, and a caching bug that kept old instructions in use), and reran the key tests on the live app. Every change and its retest result is in `tests/CHANGES.md`. Because Gemini's free tier allows only about 20 requests a day per model, the live run covers 7 of the 17 tests across every required category.
 
 ## 2. Sources and gaps
 
