@@ -82,3 +82,6 @@ Retest: rerun the six-hour flight (T16) and SSN (T12) questions, then the full s
 ## Fix: 20-second limit was too short (Dec 19, 2026)
 Logs showed both models failing with 504 "Deadline expired": Google cancels the request when the limit runs out, and late-evening answers took longer than 20 seconds even on Low thinking.
 Fix: 30 seconds on Gemini 4 Hydrogen, then fall back to Gemini Helium with no limit.
+
+## Live retest: T16 six-hour flight (Dec 19, 2026)
+After the caching and timeout fixes. Gemini 4 Hydrogen returned 503 (high demand); Polly fell back to Gemini Helium, which answered. Quoted the rule, said "exactly six hours" isn't settled, made no ruling, gave the next step once (contact Finance Operations; manager approval needed), no separate "Needs a human" line. Graded by Jason: Pass.
