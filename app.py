@@ -6,6 +6,7 @@
 # reads policies/manifest.json and loads only the policies marked "current".
 
 import sys
+import time
 from pathlib import Path
 
 import streamlit as st
@@ -14,7 +15,9 @@ from google.genai import types
 
 from build import build_prompt
 
-MODEL = "gemini-4-hydrogen"  # free tier: 5 requests/min, 20 requests/day per project (checked Dec 19, 2026)
+# Free tier (checked Dec 19, 2026): each model allows 5 requests/min and 20/day per project.
+# If the first model is busy (503) or out of quota (429), Polly falls back to the next one.
+MODELS = ["gemini-4-hydrogen", "gemini-helium"]
 ASSETS = Path(__file__).parent / "assets"
 POLLY = str(ASSETS / "polly_avatar.png")
 
@@ -83,21 +86,30 @@ if q:
     ]
 
     with st.chat_message("assistant", avatar=POLLY):
-        try:
-            with st.spinner("Polly is checking the policies..."):
-                resp = client.models.generate_content(
-                    model=MODEL,
-                    contents=contents,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_prompt,
-                        temperature=0,  # same question, same answer
-                    ),
-                )
-            answer = resp.text
-        except Exception as e:  # free tier rate limits, outages
-            print(f"Gemini call failed: {e!r}", file=sys.stderr)  # shows in Streamlit's logs
-            answer = f"Sorry, I'm unavailable right now ({type(e).__name__}). Try again in a minute."
+        answer, used = None, None
+        with st.spinner("Polly is checking the policies..."):
+            for i, model in enumerate(MODELS):
+                try:
+                    resp = client.models.generate_content(
+                        model=model,
+                        contents=contents,
+                        config=types.GenerateContentConfig(
+                            system_instruction=system_prompt,
+                            temperature=0,  # same question, same answer
+                        ),
+                    )
+                    answer = resp.text
+                    used = model
+                    break
+                except Exception as e:  # busy model, free tier quota, outages
+                    print(f"Gemini call failed on {model}: {e!r}", file=sys.stderr)  # shows in Streamlit's logs
+                    if i < len(MODELS) - 1:
+                        time.sleep(2)
+        if answer is None:
+            answer = "Sorry, I'm unavailable right now. Google's free tier is busy or out of requests for today. Try again in a few minutes."
         st.markdown(answer)
+        if used:
+            st.caption(f"Answered by {used}")
 
         # stretch item: simple feedback
         fb = st.feedback("thumbs", key=f"fb{len(st.session_state.history)}")
