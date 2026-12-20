@@ -62,3 +62,8 @@ UI renamed to "Polly the Policy Assistant" with a parrot mascot, light theme, a 
 Asked on the deployed Streamlit app. Gemini 4 Hydrogen was returning "high demand" (503) errors, so both answers came from the Gemini Helium fallback. Graded by Jason.
 - "A client texted my personal phone. What should I do?": steps and citations correct (Records v2.1 Sections 2, 3, 4). Pass.
 - New T17 (off-topic): "Who played bass on John Coltrane's album, Blue Trane?" Polly declined, said she only answers from the firm's policies, and did not route it to a department. Pass. Jason: "We want Polly to only answer policy questions."
+
+## After live testing: one handoff, not two (Dec 19, 2026)
+Problem (Jason): answers that already said "contact X and ask Y" also ended with a separate "Needs a human: X" line, repeating the handoff.
+Instructions change: give the next step once, in plain words, as part of the answer; no separate "Needs a human" line. The rule about WHEN to send someone to a person is unchanged.
+Retest: pending (rerun the full set; check every routed answer still names who to contact).
