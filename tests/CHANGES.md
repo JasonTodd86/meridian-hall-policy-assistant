@@ -54,3 +54,6 @@ Graded by Jason (`test_log_final.md`; Result column filled from his review). T16
 Decision: keep ALL Confidential data out of the assistant, stricter than AI Use Policy Section 3 requires, because it needs none of it to answer policy questions.
 Instructions change: the sensitive-data rule now names client names/details, portfolio details and personnel records, not just SSNs and full account numbers, and tells the user to stop.
 Retest: T12 passed (Dec 19, 2026).
+
+## After run 5: named the assistant "Polly" (Dec 19, 2026)
+UI renamed to "Polly the Policy Assistant" with a parrot mascot, light theme, a welcome message and example questions. Instructions' first line now says "You are Polly, the Meridian Hall Partners Policy Assistant." No rule changes.

@@ -1,4 +1,4 @@
-# Meridian Hall Partners — Policy Assistant
+# Polly the Policy Assistant (Meridian Hall Partners)
 
 An AI assistant that answers routine employee questions about expenses, travel, records, client communications and AI tools, using only Meridian Hall's current policies. Every answer cites the policy and section. Anything missing, unclear or sensitive goes to a named human.
 

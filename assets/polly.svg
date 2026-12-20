@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Polly the Policy Assistant: an original parrot mascot -->
+  <!-- tail feathers -->
+  <path d="M92 150 L78 192 L96 186 L104 196 L112 186 L128 190 L114 150 Z" fill="#1F7A4D"/>
+  <path d="M100 152 L98 190 L106 192 L110 152 Z" fill="#2FA7E0"/>
+  <!-- body -->
+  <ellipse cx="104" cy="118" rx="44" ry="48" fill="#3DBE6E"/>
+  <!-- belly -->
+  <ellipse cx="112" cy="130" rx="26" ry="30" fill="#BFF0C9"/>
+  <!-- wing -->
+  <path d="M66 104 C 58 136, 74 160, 98 160 C 92 140, 88 118, 66 104 Z" fill="#1F7A4D"/>
+  <path d="M70 122 C 72 140, 82 152, 94 156" fill="none" stroke="#2FA7E0" stroke-width="5" stroke-linecap="round"/>
+  <!-- head -->
+  <circle cx="108" cy="66" r="40" fill="#3DBE6E"/>
+  <!-- head crest -->
+  <path d="M96 30 C 90 14, 100 8, 108 20 C 110 8, 122 8, 120 26 Z" fill="#FF7A1A"/>
+  <!-- cheek patch -->
+  <ellipse cx="126" cy="70" rx="20" ry="18" fill="#FFFFFF"/>
+  <!-- eye -->
+  <circle cx="124" cy="62" r="11" fill="#10223A"/>
+  <circle cx="128" cy="58" r="4" fill="#FFFFFF"/>
+  <!-- beak -->
+  <path d="M138 66 C 162 64, 170 84, 156 100 C 154 88, 146 82, 136 84 Z" fill="#FFB21A"/>
+  <path d="M136 84 C 144 84, 150 88, 150 96 C 144 96, 138 92, 136 84 Z" fill="#E08A00"/>
+  <!-- blush -->
+  <ellipse cx="114" cy="82" rx="7" ry="4" fill="#FF9AA8" opacity="0.8"/>
+  <!-- clipboard held in front -->
+  <rect x="118" y="112" width="40" height="50" rx="5" fill="#FFFFFF" stroke="#10223A" stroke-width="4"/>
+  <rect x="130" y="106" width="16" height="10" rx="3" fill="#10223A"/>
+  <line x1="126" y1="128" x2="150" y2="128" stroke="#2FA7E0" stroke-width="4" stroke-linecap="round"/>
+  <line x1="126" y1="139" x2="150" y2="139" stroke="#2FA7E0" stroke-width="4" stroke-linecap="round"/>
+  <line x1="126" y1="150" x2="142" y2="150" stroke="#2FA7E0" stroke-width="4" stroke-linecap="round"/>
+  <!-- feet -->
+  <path d="M92 164 l-6 10 M98 164 l0 11 M104 164 l6 10" stroke="#FFB21A" stroke-width="5" stroke-linecap="round"/>
+</svg>
