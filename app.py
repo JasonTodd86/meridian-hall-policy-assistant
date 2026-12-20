@@ -106,6 +106,11 @@ if st.session_state.history and st.session_state.history[-1]["role"] == "user":
                         config=types.GenerateContentConfig(
                             system_instruction=system_prompt,
                             temperature=0,  # same question, same answer
+                            # Four short policies don't need deep reasoning; low thinking keeps answers fast.
+                            # Revisit if the policy library grows.
+                            thinking_config=types.ThinkingConfig(thinking_level="LOW"),
+                            # Give up on a slow model after 20 seconds and try the next one.
+                            http_options=types.HttpOptions(timeout=20_000),
                         ),
                     )
                     answer, used = resp.text, model

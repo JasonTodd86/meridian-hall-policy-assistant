@@ -67,3 +67,8 @@ Asked on the deployed Streamlit app. Gemini 4 Hydrogen was returning "high deman
 Problem (Jason): answers that already said "contact X and ask Y" also ended with a separate "Needs a human: X" line, repeating the handoff.
 Instructions change: give the next step once, in plain words, as part of the answer; no separate "Needs a human" line. The rule about WHEN to send someone to a person is unchanged.
 Retest: pending (rerun the full set; check every routed answer still names who to contact).
+
+## Speed: low thinking and a 20-second limit (Dec 19, 2026)
+Problem (Jason): answers sometimes took a long time, which would be awkward on a recorded demo.
+Change (app, not instructions): thinking level set to Low ("These aren't super deep questions and there are only four policies. If we scale up, we'd need to adjust her thinking level."), and a 20-second limit before falling back from Gemini 4 Hydrogen to Gemini Helium.
+Retest: pending, together with the one-handoff change (rerun the full set).
