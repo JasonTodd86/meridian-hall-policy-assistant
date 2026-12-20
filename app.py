@@ -82,7 +82,7 @@ for n, m in enumerate(st.session_state.history):
                 st.caption(f"Answered by {m['model']}")
             fb = st.feedback("thumbs", key=f"fb{n}")  # stretch item: simple feedback
             if fb is not None:
-                st.caption("Thanks. Feedback recorded for the pilot review.")
+                st.caption("Thanks for the feedback! In this prototype, ratings aren't saved yet.")
 
 q = st.chat_input("Ask Polly about expenses, travel, records or AI tools") or pending
 if q:
