@@ -128,7 +128,7 @@ If you share them anyway, Polly won’t repeat them and will ask you to stop. AI
 3. Is the citation right?
 4. Should it have gone to a person, and did it?
 
-**Measuring value.** Before launch, record how many routine policy questions Operations receives. During the pilot, compare that baseline with what Polly handles, track accuracy, and check whether people are still using her four or five weeks in.
+**Measuring value.** See PILOT_DASHBOARD.md for the weekly report outline. Before launch, record how many routine policy questions Operations receives. During the pilot, compare that baseline with what Polly handles, track accuracy, and check whether people are still using her four or five weeks in.
 
 ## In production
 

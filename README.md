@@ -19,6 +19,7 @@ An AI assistant that answers routine employee questions about expenses, travel, 
 | `web/` | Browser prototype with a built-in test runner (used during development) |
 | `USER_MANUAL.md` | What Polly is, how to use her, use cases, limits, and how administrators maintain her |
 | `HANDOFF.md` | Handoff note for Operations |
+| `PILOT_DASHBOARD.md` | Outline of a weekly pilot report: usage, time saved, answer quality |
 | `tests/` | Test questions and expected answers, test logs (first prototype run, final prototype run, live app run), and `CHANGES.md` (what I changed after each run and what happened when I retested) |
 
 ## Run it yourself
@@ -114,6 +115,12 @@ I hadn't heard of RAG before. That sent me down a fun rabbit hole learning about
 ## 6. Next step
 
 I'd test how many more policies could fit in the prompt before it's wise to move to RAG. I'd add more edge cases to test against. And I'd sit down with Operations to find out which policy questions they get most, and maybe which questions fall outside these policies entirely.
+
+## Optional stretch items
+
+1. **Feedback on answers: partly done.** Every answer has thumbs up/down buttons. The prototype doesn't save the ratings: storing them would need another credential and decisions about what data to keep, so I left storage as a requirement before a pilot (see HANDOFF.md).
+2. **Pilot dashboard: outlined.** [PILOT_DASHBOARD.md](PILOT_DASHBOARD.md) describes a one-page weekly report covering usage, time saved and answer quality, with a sample week and keep-or-stop criteria.
+3. **Policy updates without rebuilding: done.** `policies/manifest.json` marks each policy version `current` or `superseded`, and Polly reads only the current ones. To roll out a new version, add the file, flip the two entries in the manifest, rerun the tests and commit. No code changes or retraining. The app rebuilds its instructions on every question, so the change takes effect on the next one. The superseded v3.0 expense policy is still in the repo, marked `superseded`, as a working example.
 
 ## How I worked with AI
 
