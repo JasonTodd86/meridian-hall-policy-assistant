@@ -2,7 +2,7 @@
 
 An AI assistant that answers routine employee questions about expenses, travel, records, client communications and AI tools, using only Meridian Hall's current policies. Every answer cites the policy and section. Anything missing, unclear or sensitive goes to a named human.
 
-- **Live assistant:** _TODO: Streamlit link_
+- **Live assistant:** https://meridian-hall-policy-assistant-dgqvyqurtgiqvagfgyhgpp.streamlit.app/
 - **Walkthrough video:** _TODO: link_
 - **Test logs:** [first run](tests/test_log_run1.md) · [final run](tests/test_log_final.md) · [what changed between runs](tests/CHANGES.md)
 - **Handoff note:** [HANDOFF.md](HANDOFF.md)
