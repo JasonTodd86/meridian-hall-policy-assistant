@@ -6,6 +6,7 @@ An AI assistant that answers routine employee questions about expenses, travel, 
 - **Walkthrough video:** _TODO: link_
 - **Test logs:** [first run](tests/test_log_run1.md) · [final prototype run](tests/test_log_final.md) · [live app run](tests/test_log_live.md) · [what changed between runs](tests/CHANGES.md)
 - **Handoff note:** [HANDOFF.md](HANDOFF.md)
+- **User manual:** [USER_MANUAL.md](USER_MANUAL.md)
 
 ## Repo layout
 
@@ -16,6 +17,8 @@ An AI assistant that answers routine employee questions about expenses, travel, 
 | `build.py` | Loads only policies marked `current` and builds the full prompt |
 | `app.py` | The deployed app (Streamlit + Gemini free tier) |
 | `web/` | Browser prototype with a built-in test runner (used during development) |
+| `USER_MANUAL.md` | What Polly is, how to use her, use cases, limits, and how administrators maintain her |
+| `HANDOFF.md` | Handoff note for Operations |
 | `tests/` | Test questions and expected answers, test logs (first prototype run, final prototype run, live app run), and `CHANGES.md` (what I changed after each run and what happened when I retested) |
 
 ## Run it yourself
