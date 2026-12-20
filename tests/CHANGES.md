@@ -78,3 +78,7 @@ Found by Jason: after the one-handoff change, the live app still added "Needs a 
 Cause: app.py cached the built instructions (`@st.cache_resource`), so Streamlit kept serving the old copy after the instructions file changed. This would also have kept a new policy version from taking effect.
 Fix: cache only the Gemini connection; rebuild the instructions from `prompt/` and `policies/` on every run.
 Retest: rerun the six-hour flight (T16) and SSN (T12) questions, then the full set.
+
+## Fix: 20-second limit was too short (Dec 19, 2026)
+Logs showed both models failing with 504 "Deadline expired": Google cancels the request when the limit runs out, and late-evening answers took longer than 20 seconds even on Low thinking.
+Fix: 30 seconds on Gemini 4 Hydrogen, then fall back to Gemini Helium with no limit.

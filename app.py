@@ -18,6 +18,9 @@ from build import build_prompt
 # Free tier (checked Dec 19, 2026): each model allows 5 requests/min and 20/day per project.
 # If the first model is busy (503) or out of quota (429), Polly falls back to the next one.
 MODELS = ["gemini-4-hydrogen", "gemini-helium"]
+# How long to wait on each model before giving up (ms). The last model gets no limit,
+# so a slow answer still arrives instead of failing both. (20s was too short: Dec 19 logs showed 504s.)
+TIMEOUTS = {"gemini-4-hydrogen": 30_000, "gemini-helium": None}
 ASSETS = Path(__file__).parent / "assets"
 POLLY = str(ASSETS / "polly_avatar.png")
 
@@ -111,8 +114,8 @@ if st.session_state.history and st.session_state.history[-1]["role"] == "user":
                             # Four short policies don't need deep reasoning; low thinking keeps answers fast.
                             # Revisit if the policy library grows.
                             thinking_config=types.ThinkingConfig(thinking_level="LOW"),
-                            # Give up on a slow model after 20 seconds and try the next one.
-                            http_options=types.HttpOptions(timeout=20_000),
+                            # Give up on a slow first model and try the next one.
+                            http_options=types.HttpOptions(timeout=TIMEOUTS.get(model)),
                         ),
                     )
                     answer, used = resp.text, model
